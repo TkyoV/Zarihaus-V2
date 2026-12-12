@@ -3,69 +3,134 @@
 <head>
 <meta charset='utf-8'>
 <meta name='viewport' content='width=device-width,initial-scale=1,viewport-fit=cover'>
-<title>Zarihaus</title>
+<title>Zarihaus — Everything You Need</title>
+<meta name='description' content='Zarihaus: clever gadgets and useful home essentials. Order easily on WhatsApp.'>
+<link rel='preconnect' href='https://fonts.googleapis.com'>
+<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
+<link href='https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@500;600&display=swap' rel='stylesheet'>
 <style>
-:root{--bg:#030812;--ink:#eaf2ff;--blue:#5aa8ff}
+:root{--bg:#030812;--ink:#f5efe7;--mute:#b9c6dc;--gold:#d8b99b;--blue:#5aa8ff}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden;padding-bottom:90px}
-#sky{position:fixed;inset:0;z-index:-2;background:#030812 url('https://images.unsplash.com/photo-1476504825079-f50520ac761d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=1080') center/cover no-repeat;transform:scale(1.05);will-change:transform}
-#shade{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(3,8,18,.5),rgba(3,8,18,.85))}
-#glow{position:fixed;left:0;top:0;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;pointer-events:none;z-index:5;background:radial-gradient(circle,rgba(90,168,255,.35),transparent 65%);opacity:0;transition:opacity .3s;will-change:transform}
-section{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:32px 24px;max-width:720px;margin:auto}
-h1{font-size:clamp(44px,14vw,92px);letter-spacing:.12em;font-weight:800}
-h2{font-size:clamp(30px,9vw,52px)}
-h3{font-size:20px;margin-bottom:6px}
-p{line-height:1.6;color:#b9cbe8}
-.tag{color:var(--blue);letter-spacing:.3em;font-size:12px}
-.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:22px;padding:22px}
-.rv{opacity:0;transform:translateY(40px) scale(.94);transition:opacity .8s,transform .8s}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;overflow-x:hidden;padding-bottom:110px}
+#sky{position:fixed;inset:0;z-index:-3;background:#030812 url('https://images.unsplash.com/photo-1476504825079-f50520ac761d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=1080') center/cover no-repeat;transform:scale(1.05);will-change:transform}
+#shade{position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(3,8,18,.45),rgba(3,8,18,.88))}
+#stars{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;animation:tw 6s ease-in-out infinite alternate;background-size:200px 220px;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 120px,#cfe3ff,transparent),radial-gradient(1.5px 1.5px at 160px 60px,#fff,transparent),radial-gradient(1px 1px at 60px 180px,#9cc4ff,transparent)}
+@keyframes tw{to{opacity:.95}}
+#glow{position:fixed;left:0;top:0;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;pointer-events:none;z-index:5;background:radial-gradient(circle,rgba(90,168,255,.32),transparent 65%);opacity:0;transition:opacity .3s;will-change:transform}
+section{padding:70px 22px;max-width:760px;margin:auto}
+#home{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:16px}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:600}
+h1{font-size:clamp(46px,15vw,96px);letter-spacing:.1em;line-height:1}
+h2{font-size:clamp(30px,8.5vw,48px);line-height:1.15}
+h3{font-size:22px;line-height:1.25}
+p{line-height:1.65;color:var(--mute)}
+.tag{color:var(--gold);letter-spacing:.28em;font-size:11px;font-weight:700}
+.lead{font-family:'Playfair Display',Georgia,serif;font-size:clamp(22px,6vw,32px);color:var(--ink);line-height:1.3}
+.btn{display:inline-block;align-self:flex-start;background:var(--gold);color:#1a130c;text-decoration:none;font-weight:700;font-size:15px;padding:14px 24px;border-radius:30px}
+.glass,.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:24px}
+.card{margin-top:28px;overflow:hidden}
+.ph{aspect-ratio:1/1;overflow:hidden;background:rgba(0,0,0,.25)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.18);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.card.on .ph img{transform:scale(1)}
+.th{display:flex;gap:8px;padding:10px 14px 0}
+.th img{width:58px;height:58px;object-fit:cover;border-radius:12px;border:1px solid rgba(255,255,255,.25);cursor:pointer}
+.bd{padding:18px 20px 22px;display:flex;flex-direction:column;gap:10px}
+.off{align-self:flex-start;font-size:12px;font-weight:700;color:#10100f;background:#a8c5a0;padding:4px 10px;border-radius:20px}
+.pr{display:flex;gap:12px;align-items:baseline}
+.pr s{color:#8d98ad}
+.pr b{font-size:26px;color:var(--gold)}
+.rv{opacity:0;transform:translateY(46px) scale(.95);transition:opacity .9s,transform .9s}
 .rv.on{opacity:1;transform:none}
-nav{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:6px;padding:8px;border-radius:30px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);z-index:9}
-nav a{color:var(--ink);text-decoration:none;font-size:13px;padding:10px 18px;border-radius:22px}
-nav a.act{background:rgba(90,168,255,.3)}
-@media(prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}}
+.vals{display:grid;gap:12px;margin-top:20px}
+.vals div{padding:16px 18px;display:flex;gap:14px;align-items:center}
+.vals b{color:var(--gold);font-family:'Playfair Display',serif;font-size:22px}
+details{margin-top:10px;padding:16px 18px}
+summary{font-weight:700;cursor:pointer}
+details p{margin-top:8px}
+.ct{padding:22px;margin-top:22px;display:flex;flex-direction:column;gap:8px}
+.ct a{color:var(--gold)}
+footer{text-align:center;font-size:12px;color:#8d98ad;padding:10px 20px 20px}
+nav{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:4px;padding:7px;border-radius:32px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);z-index:9}
+nav a{color:var(--ink);text-decoration:none;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 18px;border-radius:24px}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav a.act{background:rgba(216,185,155,.25);color:var(--gold)}
+@media(prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}.ph img{transform:none;transition:none}#stars{animation:none}}
 </style>
 </head>
 <body>
-<div id='sky'></div><div id='shade'></div><div id='glow'></div>
+<div id='sky'></div><div id='shade'></div><div id='stars'></div><div id='glow'></div>
+
 <section id='home'>
-<p class='tag rv'>GADGET SHOP</p>
+<p class='tag rv'>TECH · HOME · EVERYDAY FINDS</p>
 <h1 class='rv'>ZARIHAUS</h1>
-<p class='rv'>Headphones, clocks, earbuds, lights and more. Scroll to explore.</p>
+<p class='lead rv'>Everything You Need. All in One Place.</p>
+<p class='rv'>Clever gadgets and useful home essentials, chosen to make life simpler. Order easily on WhatsApp. Fast shipping across India.</p>
+<a class='btn rv' href='#shop'>Explore the Shop &rarr;</a>
 </section>
+
 <section id='shop'>
-<h2 class='rv'>The collection</h2>
-<div class='card rv'><h3>Headphones</h3><p>Deep sound, all day comfort.</p></div>
-<div class='card rv'><h3>Digital sticker clock</h3><p>A slim clock you can stick anywhere.</p></div>
-<div class='card rv'><h3>Earbuds</h3><p>Small, light and wireless.</p></div>
-<div class='card rv'><h3>Oil spray</h3><p>Fine mist for the kitchen.</p></div>
-<div class='card rv'><h3>Lights</h3><p>Soft glow for any room.</p></div>
+<p class='tag rv'>THE ZARIHAUS EDIT</p>
+<h2 class='rv'>Explore the collection</h2>
+<p class='rv'>Practical finds from different categories. Order securely through WhatsApp.</p>
+<div id='list'></div>
 </section>
+
 <section id='info'>
-<h2 class='rv'>About Zarihaus</h2>
-<p class='rv'>Your small gadget shop. Follow us on Instagram @zarihaus.in</p>
+<p class='tag rv'>OUR STORY</p>
+<h2 class='rv'>More Than Just Products</h2>
+<p class='rv' style='margin-top:12px'>Zarihaus is an all-in-one shop for useful finds across tech, home, personal accessories and everyday life. We keep shopping simple with clear product details, straightforward offers and friendly support.</p>
+<div class='vals'>
+<div class='glass rv'><b>01</b> Carefully selected products</div>
+<div class='glass rv'><b>02</b> Clear product information</div>
+<div class='glass rv'><b>03</b> Friendly customer support</div>
+</div>
+<h2 class='rv' style='margin-top:46px'>Good to know</h2>
+<details class='glass rv'><summary>How do I place an order?</summary><p>Contact us with the product name and quantity. We will confirm availability, final price, delivery options, and payment instructions directly.</p></details>
+<details class='glass rv'><summary>How long does delivery take?</summary><p>Delivery timing depends on the destination and product. Contact Zarihaus for an estimate before confirming an order.</p></details>
+<details class='glass rv'><summary>Can I return or exchange an item?</summary><p>Please contact us before ordering to confirm the return and exchange conditions for the specific product.</p></details>
+<details class='glass rv'><summary>How can I contact customer support?</summary><p>Email Zarihaus.in@gmail.com or call 8891237049.</p></details>
+<div class='ct glass rv'>
+<h3>Let's Connect.</h3>
+<p>Questions about a product or your enquiry? Reach out to the Zarihaus team.</p>
+<p>Phone: <a href='tel:+918891237049'>8891237049</a></p>
+<p>Email: <a href='mailto:Zarihaus.in@gmail.com'>Zarihaus.in@gmail.com</a></p>
+<a class='btn' target='_blank' rel='noopener' href='https://wa.me/918891237049'>Chat on WhatsApp</a>
+</div>
 </section>
-<nav>
-<a href='#home' class='act'>Home</a>
-<a href='#shop'>Shop</a>
-<a href='#info'>Info</a>
+<footer>© 2026 Zarihaus. All rights reserved.</footer>
+
+<nav aria-label='Pages'>
+<a href='#shop'><svg viewBox='0 0 24 24'><path d='M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2'/></svg>Shop</a>
+<a href='#home' class='act'><svg viewBox='0 0 24 24'><path d='M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10'/></svg>Home</a>
+<a href='#info'><svg viewBox='0 0 24 24'><circle cx='12' cy='12' r='9'/><path d='M12 11v6M12 7.5v.01'/></svg>Information</a>
 </nav>
+
 <script>
+const P=[
+{n:'Premium Electric Kitchen Spark Lighter',o:399,p:299,d:'Rechargeable electric kitchen lighter with a flameless sparking tip. A convenient everyday helper for the kitchen.',i:['p01-c5e7260e']},
+{n:'Premium Oil Sprayer for Kitchen',o:399,p:199,d:'Reusable glass oil dispenser with a spray-and-pour design, a comfortable handle and a visible oil level.',i:['p02-022ee332']},
+{n:'Chromapods',o:1499,p:899,d:'Silver-finish wired earphones with a compact carry case. Check the connector type and device compatibility before ordering.',i:['p03-817d67dc']},
+{n:'Premium USB-C Wired Earphones',o:599,p:349,d:'Wired earphones with a USB-C connector and built-in microphone, suitable for compatible USB-C devices.',i:['p04-1074eac9']},
+{n:'Unique 3D Wall Clock',o:499,p:399,d:'A stylish 3D wall clock designed to make a statement in your living room, bedroom or office. Its dimensional look adds a modern decorative touch while keeping everyday time easy to read. Great for home décor or gifting. Please confirm size, colour and finish availability before ordering.',i:['p05-1ba5eb05','p06-1ce59d50','p07-0309f4c4','p08-5ea71d88']}
+];
+const fm=n=>n.toLocaleString('en-IN'),IMG='assets/img/';
+document.getElementById('list').innerHTML=P.map((x,k)=>{
+const th=x.i.length>1?`<div class='th'>${x.i.map(s=>`<img src='${IMG+s}.jpg' data-k='${k}' data-s='${IMG+s}.jpg' alt='View of ${x.n}' loading='lazy'>`).join('')}</div>`:'';
+return `<article class='card rv'><div class='ph'><img id='im${k}' src='${IMG+x.i[0]}.jpg' alt='${x.n}' loading='lazy' decoding='async'></div>${th}<div class='bd'><span class='off'>Save ₹${fm(x.o-x.p)}</span><h3>${x.n}</h3><p>${x.d}</p><div class='pr'><s>₹${fm(x.o)}</s><b>₹${fm(x.p)}</b></div><a class='btn' target='_blank' rel='noopener' href='https://wa.me/918891237049?text=${encodeURIComponent('Hello Zarihaus, I would like to order: '+x.n+' (₹'+fm(x.p)+')')}'>Order on WhatsApp</a></div></article>`}).join('');
+addEventListener('click',e=>{const t=e.target.closest('[data-s]');if(t)document.getElementById('im'+t.dataset.k).src=t.dataset.s});
 const sky=document.getElementById('sky'),glow=document.getElementById('glow');
-let y=0,gx=0,gy=0,tick=false;
-function frame(){tick=false;sky.style.transform='scale('+(1.05+Math.min(y/6000,.35))+') translateY('+(-y*.03)+'px)';glow.style.transform='translate('+gx+'px,'+gy+'px)'}
-function ask(){if(!tick){tick=true;requestAnimationFrame(frame)}}
-addEventListener('scroll',function(){y=scrollY;ask()},{passive:true});
+let y=0,gx=0,gy=0,tk=false;
+function frame(){tk=false;sky.style.transform='scale('+(1.05+Math.min(y/5000,.4))+') translateY('+(-y*.03)+'px)';glow.style.transform='translate('+gx+'px,'+gy+'px)'}
+function ask(){if(!tk){tk=true;requestAnimationFrame(frame)}}
+addEventListener('scroll',()=>{y=scrollY;ask()},{passive:true});
 function mv(e){const p=e.touches?e.touches[0]:e;gx=p.clientX;gy=p.clientY;glow.style.opacity=1;ask()}
-addEventListener('pointermove',mv,{passive:true});
-addEventListener('touchmove',mv,{passive:true});
-addEventListener('touchstart',mv,{passive:true});
-const io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('on')})},{threshold:.2});
-document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
-const links=[].slice.call(document.querySelectorAll('nav a'));
-const so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle('act',l.getAttribute('href')==='#'+e.target.id)})}})},{threshold:.5});
-document.querySelectorAll('section').forEach(function(s){so.observe(s)});
+['pointermove','touchmove','touchstart'].forEach(n=>addEventListener(n,mv,{passive:true}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const links=[...document.querySelectorAll('nav a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('act',l.getAttribute('href')==='#'+e.target.id))}),{threshold:.35});
+document.querySelectorAll('section').forEach(s=>so.observe(s));
 </script>
 </body>
 </html>
