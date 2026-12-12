@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1,viewport-fit=cover'>
+<title>Zarihaus</title>
+<style>
+:root{--bg:#030812;--ink:#eaf2ff;--blue:#5aa8ff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden;padding-bottom:90px}
+#sky{position:fixed;inset:0;z-index:-2;background:#030812 url('https://images.unsplash.com/photo-1476504825079-f50520ac761d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=1080') center/cover no-repeat;transform:scale(1.05);will-change:transform}
+#shade{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(3,8,18,.5),rgba(3,8,18,.85))}
+#glow{position:fixed;left:0;top:0;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;pointer-events:none;z-index:5;background:radial-gradient(circle,rgba(90,168,255,.35),transparent 65%);opacity:0;transition:opacity .3s;will-change:transform}
+section{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:32px 24px;max-width:720px;margin:auto}
+h1{font-size:clamp(44px,14vw,92px);letter-spacing:.12em;font-weight:800}
+h2{font-size:clamp(30px,9vw,52px)}
+h3{font-size:20px;margin-bottom:6px}
+p{line-height:1.6;color:#b9cbe8}
+.tag{color:var(--blue);letter-spacing:.3em;font-size:12px}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:22px;padding:22px}
+.rv{opacity:0;transform:translateY(40px) scale(.94);transition:opacity .8s,transform .8s}
+.rv.on{opacity:1;transform:none}
+nav{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:6px;padding:8px;border-radius:30px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);z-index:9}
+nav a{color:var(--ink);text-decoration:none;font-size:13px;padding:10px 18px;border-radius:22px}
+nav a.act{background:rgba(90,168,255,.3)}
+@media(prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id='sky'></div><div id='shade'></div><div id='glow'></div>
+<section id='home'>
+<p class='tag rv'>GADGET SHOP</p>
+<h1 class='rv'>ZARIHAUS</h1>
+<p class='rv'>Headphones, clocks, earbuds, lights and more. Scroll to explore.</p>
+</section>
+<section id='shop'>
+<h2 class='rv'>The collection</h2>
+<div class='card rv'><h3>Headphones</h3><p>Deep sound, all day comfort.</p></div>
+<div class='card rv'><h3>Digital sticker clock</h3><p>A slim clock you can stick anywhere.</p></div>
+<div class='card rv'><h3>Earbuds</h3><p>Small, light and wireless.</p></div>
+<div class='card rv'><h3>Oil spray</h3><p>Fine mist for the kitchen.</p></div>
+<div class='card rv'><h3>Lights</h3><p>Soft glow for any room.</p></div>
+</section>
+<section id='info'>
+<h2 class='rv'>About Zarihaus</h2>
+<p class='rv'>Your small gadget shop. Follow us on Instagram @zarihaus.in</p>
+</section>
+<nav>
+<a href='#home' class='act'>Home</a>
+<a href='#shop'>Shop</a>
+<a href='#info'>Info</a>
+</nav>
+<script>
+const sky=document.getElementById('sky'),glow=document.getElementById('glow');
+let y=0,gx=0,gy=0,tick=false;
+function frame(){tick=false;sky.style.transform='scale('+(1.05+Math.min(y/6000,.35))+') translateY('+(-y*.03)+'px)';glow.style.transform='translate('+gx+'px,'+gy+'px)'}
+function ask(){if(!tick){tick=true;requestAnimationFrame(frame)}}
+addEventListener('scroll',function(){y=scrollY;ask()},{passive:true});
+function mv(e){const p=e.touches?e.touches[0]:e;gx=p.clientX;gy=p.clientY;glow.style.opacity=1;ask()}
+addEventListener('pointermove',mv,{passive:true});
+addEventListener('touchmove',mv,{passive:true});
+addEventListener('touchstart',mv,{passive:true});
+const io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('on')})},{threshold:.2});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+const links=[].slice.call(document.querySelectorAll('nav a'));
+const so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle('act',l.getAttribute('href')==='#'+e.target.id)})}})},{threshold:.5});
+document.querySelectorAll('section').forEach(function(s){so.observe(s)});
+</script>
+</body>
+</html>
