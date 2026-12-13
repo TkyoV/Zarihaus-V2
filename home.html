@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1,viewport-fit=cover'>
+<title>Zarihaus - Home</title>
+<link rel='preconnect' href='https://fonts.googleapis.com'>
+<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
+<link href='https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@500;600&display=swap' rel='stylesheet'>
+<link rel='stylesheet' href='style.css'>
+</head>
+<body>
+<div id='loader'><div class='lg'>ZARIHAUS</div><div class='ln'><i></i></div><small>EVERYTHING YOU NEED</small></div>
+<div id='sky'></div><div id='shade'></div><div id='mist'></div><div id='glow'></div>
+
+<div class='track' id='track'><div class='pin'><div class='stage' id='stage'>
+<div class='hero'><p class='tag'>TECH · HOME · EVERYDAY FINDS</p><h1>ZARIHAUS</h1><p>Scroll to fly through the valley</p></div>
+<div class='hint' id='hint'>SCROLL</div>
+</div></div></div>
+<section id='more' style='text-align:left;display:flex;flex-direction:column;gap:16px'>
+<p class='tag rv'>EVERYTHING YOU NEED</p>
+<h2 class='rv'>All in One Place.</h2>
+<p class='rv'>Clever gadgets and useful home essentials, chosen to make life simpler. Order easily on WhatsApp. Fast shipping across India.</p>
+<a class='btn rv' href='shop.html'>Explore the Shop &rarr;</a>
+</section>
+<nav class='bar' aria-label='Pages'><a href='shop.html'><svg viewBox='0 0 24 24'><path d='M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2'/></svg>Shop</a><a href='home.html' class='act'><svg viewBox='0 0 24 24'><path d='M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10'/></svg>Home</a><a href='info.html'><svg viewBox='0 0 24 24'><circle cx='12' cy='12' r='9'/><path d='M12 11v6M12 7.5v.01'/></svg>Information</a></nav>
+<script src='app.js'></script>
+<script>
+(function(){
+var P=ZH_PRODUCTS,st=document.getElementById('stage'),track=document.getElementById('track'),hint=document.getElementById('hint');
+var els=P.map(function(x){var d=document.createElement('div');d.className='item';d.innerHTML="<div class='ph'><img src='assets/img/"+x.i[0]+".jpg' alt='"+x.n+"' decoding='async'></div><div class='cap'><h3>"+x.n+"</h3><b>Rs "+ZH_FMT(x.p)+"</b></div>";st.appendChild(d);return d});
+var raf=false;
+function draw(){raf=false;
+var r=track.getBoundingClientRect(),total=track.offsetHeight-innerHeight;
+var prog=Math.min(Math.max(-r.top/total,0),1);
+var pos=prog*(P.length-1+.9);
+els.forEach(function(el,i){
+var d=i-pos;
+var z=-d*620,yy=d*-8,o=1-Math.min(Math.abs(d),2.2)/2.2;
+if(d<-1){o=Math.max(0,1+(d+1)*1.6)}
+var sc=1;
+el.style.opacity=Math.max(0,o);
+el.style.transform='translate3d(0,'+(yy*3)+'vh,'+z+'px) rotateY('+(d*-14)+'deg)';
+el.style.zIndex=String(100-Math.round(Math.abs(d)*10));
+el.style.pointerEvents='none'});
+if(hint)hint.style.opacity=prog>.04?0:1}
+function ask(){if(!raf){raf=true;requestAnimationFrame(draw)}}
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);draw();
+})();
+</script>
+</body>
+</html>

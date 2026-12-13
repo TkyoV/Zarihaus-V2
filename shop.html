@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1,viewport-fit=cover'>
+<title>Zarihaus - Shop</title>
+<link rel='preconnect' href='https://fonts.googleapis.com'>
+<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
+<link href='https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@500;600&display=swap' rel='stylesheet'>
+<link rel='stylesheet' href='style.css'>
+</head>
+<body>
+<div id='loader'><div class='lg'>ZARIHAUS</div><div class='ln'><i></i></div><small>EVERYTHING YOU NEED</small></div>
+<div id='sky'></div><div id='shade'></div><div id='mist'></div><div id='glow'></div>
+
+<section id='shop'>
+<p class='tag rv'>THE ZARIHAUS EDIT</p>
+<h2 class='rv'>Explore the collection</h2>
+<p class='rv' style='margin-top:10px'>Practical finds from different categories. Order securely through WhatsApp.</p>
+<div id='list'></div>
+</section>
+<nav class='bar' aria-label='Pages'><a href='shop.html' class='act'><svg viewBox='0 0 24 24'><path d='M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2'/></svg>Shop</a><a href='home.html'><svg viewBox='0 0 24 24'><path d='M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10'/></svg>Home</a><a href='info.html'><svg viewBox='0 0 24 24'><circle cx='12' cy='12' r='9'/><path d='M12 11v6M12 7.5v.01'/></svg>Information</a></nav>
+<script src='app.js'></script>
+<script>
+(function(){
+var P=ZH_PRODUCTS,IMG='assets/img/';
+document.getElementById('list').innerHTML=P.map(function(x,k){
+var th=x.i.length>1?"<div class='th'>"+x.i.map(function(s){return "<img src='"+IMG+s+".jpg' data-k='"+k+"' data-s='"+IMG+s+".jpg' alt='View of "+x.n+"' loading='lazy'>"}).join('')+"</div>":'';
+return "<article class='card rv'><div class='ph'><img id='im"+k+"' src='"+IMG+x.i[0]+".jpg' alt='"+x.n+"' loading='lazy' decoding='async'></div>"+th+"<div class='bd'><span class='off'>Save Rs "+ZH_FMT(x.o-x.p)+"</span><h3>"+x.n+"</h3><p>"+x.d+"</p><div class='pr'><s>Rs "+ZH_FMT(x.o)+"</s><b>Rs "+ZH_FMT(x.p)+"</b></div><a class='btn' target='_blank' rel='noopener' href='"+ZH_WA(x)+"'>Order on WhatsApp</a></div></article>"}).join('');
+addEventListener('click',function(e){var t=e.target.closest('[data-s]');if(t)document.getElementById('im'+t.dataset.k).src=t.dataset.s});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('on')})},{threshold:.12});
+document.querySelectorAll('#list .rv').forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>
